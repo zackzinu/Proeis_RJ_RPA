@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using AForge.Imaging.Filters;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Firefox;
+using Tesseract;
+using Proeis_RJ___RPA_Std.Entities;
+using Wesley.Component.Captcha;
+using Proeis_RJ___RPA_Std;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Proeis_RJ___RPA_Std.Controller.Interfaces;
+using System.Windows;
+using Point = System.Drawing.Point;
+using System.Windows.Threading;
+
+namespace Proeis_RJ___RPA_Std.Controller.Services
+{
+    public class LoginSite : ILogon
+    {
+        private string Usuario { get; set; }
+        private string Senha { get; set; }
+        private string Site { get; set; }
+        public string ImgPath { get { return @"C:\Users\Public\Pictures\img.png"; } }
+
+        public LoginSite(string usuario, string senha, string site)
+        {
+            Usuario = usuario;
+            Senha = senha;
+            Site = site;
+        }
+
+        public void Acessar()
+        {
+            Web.WebDriver.Url = Site;
+
+            Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//option[@value='CPF']"));
+            Web.WebElement.Click();
+        }
+
+        public void CaptchaExibir()
+        {
+            View.MW.Dispatcher.Invoke(() => View.ViewAcesso.imgCaptcha.Source = null);
+            //Dispatcher.CurrentDispatcher.Invoke(() => View.ViewAcesso.imgCaptcha.Source = null);
+
+            //View.Exibir(() => View.MW.imgCaptcha.Source = null);
+
+            File.Delete(ImgPath);
+
+            Web.WebElement = Web.WebDriver.FindElement(By.XPath("//div[@id='captcha']/div"));
+
+            Point location = Web.WebElement.Location;
+
+            Screenshot screen = ((ITakesScreenshot)Web.WebDriver).GetScreenshot();
+
+            using (MemoryStream stream = new MemoryStream(screen.AsByteArray))
+            {
+                using (Bitmap bitmap = new Bitmap(stream))
+                {
+                    RectangleF part = new RectangleF(location.X, location.Y, Web.WebElement.Size.Width, Web.WebElement.Size.Height);
+
+                    using (Bitmap bn = bitmap.Clone(part, bitmap.PixelFormat))
+                    {
+                        //bn.Save(ImgPath, System.Drawing.Imaging.ImageFormat.Png);
+                        //
+                        using (MemoryStream stream1 = new MemoryStream())
+                        {
+                            bn.Save(stream1, System.Drawing.Imaging.ImageFormat.Png);
+                            //stream1.Position = 0;                 
+
+                            View.MW.Dispatcher.Invoke(() =>
+                            {
+                                BitmapImage imgSource = new BitmapImage();
+                                imgSource.BeginInit();
+                                //imgSource.UriSource = new Uri(ImgPath);
+                                imgSource.StreamSource = stream1;
+                                imgSource.CacheOption = BitmapCacheOption.OnLoad;
+                                imgSource.EndInit();
+
+                                View.ViewAcesso.imgCaptcha.Source = imgSource;
+                            });
+
+                            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtCaptcha.IsEnabled = true; });
+
+                            //View.Exibir(() => {
+
+                            //    BitmapImage imgSource = new BitmapImage();
+                            //    imgSource.BeginInit();
+                            //    //imgSource.UriSource = new Uri(ImgPath);
+                            //    imgSource.StreamSource = stream1;
+                            //    imgSource.CacheOption = BitmapCacheOption.OnLoad;
+                            //    imgSource.EndInit();
+
+                            //    View.MW.imgCaptcha.Source = imgSource;
+                            //    View.MW.txtCaptcha.IsEnabled = true;
+                            //});
+
+
+                        }
+                    }
+                }
+            }
+        }
+
+        public void Preencher1()
+        {
+            Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//*[@id=""txtLogin""]"));
+            Web.WebElement.Clear();
+            Web.WebElement.SendKeys(Usuario);
+
+            Web.WebElement = Web.WebDriver.FindElement(By.Id("txtSenha"));
+            Web.WebElement.SendKeys(Senha);
+        }
+
+        public void Preencher2(string captcha)
+        {
+            Web.WebElement = Web.WebDriver.FindElement(By.Id("TextCaptcha"));
+            Web.WebElement.SendKeys(captcha);
+
+            Web.WebElement = Web.WebDriver.FindElement(By.Id("btnEntrar"));
+            Web.WebElement.Click();
+        }
+    }
+}
+

@@ -1,0 +1,34 @@
+time.is horário oficial
+
+//*[@id="btnEscala"]
+
+Aguardando 6 horas (as datas só aparecem no horário) - http://www.proeis.rj.gov.br/FrmVoluntarioInscricoesConsultar.aspx
+
+//*[@id="btnNovaInscricao"]
+
+http://www.proeis.rj.gov.br/FrmEventoAssociar.aspx
+- Escolher convênio
+- Data
+- Filtrar
+
+Botão Eu Vou = 
+//*[@id="accordionConvenio_Pane_0_content_GridView1_ctl02_btnParticipar"]
+//*[@id="accordionConvenio_Pane_0_content_GridView1_ctl03_btnParticipar"]
+//*[@id="accordionConvenio_Pane_0_content_GridView1_ctl04_btnParticipar"]
+
+//*[@id="accordionConvenio_Pane_0_content_GridView1_ctl02_btnParticipar"]
+//*[@id="accordionConvenio_Pane_0_content_GridView1_ctl03_btnParticipar"]
+
+//*[@id="accordionConvenio_Pane_1_content_GridView1_ctl02_btnParticipar"]
+
+
+//*[@id="accordionConvenio_Pane_2_content_GridView1_ctl02_btnParticipar"]
+
+
+7h - Preenche CPA e a data e Filtra
+- CPA
+- Data
+- Filtrar
+
+Resultados:
+Nome do Evento e Eu Vou
