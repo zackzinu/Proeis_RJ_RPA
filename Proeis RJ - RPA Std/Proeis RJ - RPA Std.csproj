@@ -88,6 +88,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Entities\Dias.cs" />
     <Compile Include="Entities\Horarios.cs" />
     <Compile Include="Entities\View.cs" />
     <Compile Include="Windows\Acesso.xaml.cs">
