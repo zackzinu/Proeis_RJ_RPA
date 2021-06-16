@@ -29,10 +29,16 @@ namespace Proeis_RJ___RPA_Std.Controller
             View.MW.Dispatcher.Invoke(() =>
             {
                 View.ViewAcesso.txtCaptcha.IsEnabled = true;
-                View.ViewAcesso.txtCaptcha.IsEnabled = true;
+                View.ViewAcesso.btnAcao.IsEnabled = true;
                 View.ViewAcesso.txtCaptcha.KeyDown += TxtCaptcha_KeyDown;
+                View.ViewAcesso.btnAcao.Click += BtnAcao_Click; ;
             });
 
+        }
+
+        private void BtnAcao_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            CaptchaEnv();
         }
 
         private void TxtCaptcha_KeyDown(object sender, KeyEventArgs e)
@@ -41,22 +47,28 @@ namespace Proeis_RJ___RPA_Std.Controller
             {
                 e.Handled = true;
 
-                var res = Captcha(View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtCaptcha.Text));
-
-                View.MW.Dispatcher.Invoke(() =>
-                {
-                    View.ViewAcesso.txtCaptcha.IsEnabled = !res;
-                    View.ViewAcesso.txtCaptcha.Text = "";
-                    View.ViewAcesso.lblCaptcha.Content = !res ? "Digite o novamente o Captcha!" : "Captcha válido.";
-                });
-
-                if (!res) { Login(); }
+                CaptchaEnv();
             }
         }
 
-        public bool Captcha(string captcha)
+        private void CaptchaEnv()
+        {
+            bool res = Captcha(View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtCaptcha.Text));
+
+            View.MW.Dispatcher.Invoke(() =>
+            {
+                View.ViewAcesso.txtCaptcha.IsEnabled = !res;
+                View.ViewAcesso.txtCaptcha.Text = "";
+                View.ViewAcesso.lblCaptcha.Content = !res ? "Digite o novamente o Captcha!" : "Captcha válido.";
+            });
+
+            if (!res) { Login(); }
+        }
+
+        private bool Captcha(string captcha)
         {
             View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtCaptcha.IsEnabled = false; });
+            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.btnAcao.IsEnabled = false; });
 
             Logon.Preencher2(captcha);
 

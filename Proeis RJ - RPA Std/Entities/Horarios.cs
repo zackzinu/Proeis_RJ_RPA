@@ -10,25 +10,11 @@ namespace Proeis_RJ___RPA_Std.Entities
 {
     public class Horarios
     {
-        public ObservableCollection<Hr> Hrs
-        {
-            get => new ObservableCollection<Hr>
+        public ObservableCollection<Hr> Hrs => new ObservableCollection<Hr>
             {
                 new Hr(6, "6 horas"),
                 new Hr(7, "7 horas")
             };
-        }
-
-        //public ObservableCollection<Hr> Horas()
-        //{
-        //    ObservableCollection<Hr> hrs = new ObservableCollection<Hr>
-        //    {
-        //        new Hr(6, "6 horas"),
-        //        new Hr(7, "7 horas")
-        //    };
-
-        //    return hrs;
-        //}
 
         public class Hr
         {

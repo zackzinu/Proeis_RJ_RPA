@@ -18,9 +18,9 @@ using Proeis_RJ___RPA_Std.Controller;
 using Proeis_RJ___RPA_Std.Controller.Interfaces;
 using Proeis_RJ___RPA_Std.Controller.Services;
 using Proeis_RJ___RPA_Std.Entities;
-using Proeis_RJ___RPA_Std.Windows;
+using Proeis_RJ___RPA_Std.Views;
 
-namespace Proeis_RJ___RPA_Std
+namespace Proeis_RJ___RPA_Std.Views
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

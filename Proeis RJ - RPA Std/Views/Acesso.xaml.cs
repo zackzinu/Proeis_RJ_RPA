@@ -21,19 +21,23 @@ using System.Windows.Shapes;
 using static Proeis_RJ___RPA_Std.Entities.Dias;
 using static Proeis_RJ___RPA_Std.Entities.Horarios;
 
-namespace Proeis_RJ___RPA_Std.Windows
+namespace Proeis_RJ___RPA_Std.Views
 {
     /// <summary>
     /// Lógica interna para Acesso.xaml
     /// </summary>
     public partial class Acesso
     {
-        //public static Acesso ViewAcesso;
 
         public Acesso()
         {
             InitializeComponent();
             View.ViewAcesso = this;
+        }
+
+        public void Status(string txt)
+        {
+            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = txt; });
         }
 
         public void Click(object sender, RoutedEventArgs e)
@@ -45,6 +49,9 @@ namespace Proeis_RJ___RPA_Std.Windows
         public async Task Tarefa()
         {
             await Task.Run(() => Trabalho());
+
+            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtCaptcha.IsEnabled = true; });
+            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.btnAcao.IsEnabled = true; });
         }
 
         public void Trabalho()
@@ -52,17 +59,15 @@ namespace Proeis_RJ___RPA_Std.Windows
             Web.WebDriver = IniciaBrowser.IniciarBrowser();
 
             LoginSite login = new LoginSite(@"109.985.097-52", "105503", "http://www.proeis.rj.gov.br/");
-
             Autenticar manipula = new Autenticar(login);
-
             manipula.Login();
 
             while (Web.WebDriver.FindElements(By.Id("FrmMenuVoluntario")).Count == 0)
             {
-                View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = "Aguardando você se autenticar..."; });
+                Status("Aguardando você se autenticar...");
             }
 
-            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = "Carregada."; });
+            Status("Carregada.");
 
             Hr horario = View.MW.Dispatcher.Invoke(() => (Hr)View.ViewAcesso.horario.SelectedItem);
 
@@ -78,27 +83,21 @@ namespace Proeis_RJ___RPA_Std.Windows
                         {
                             Web.WebDriver.Url = "http://www.proeis.rj.gov.br/FrmMenuVoluntario.aspx";
 
-                            while (Web.WebDriver.FindElements(By.Id("FrmMenuVoluntario")).Count == 0)
-                            {
-                                View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = "Aguardando carregar..."; });
-                            }
+                            Status("Aguardando você se autenticar...");
+                            Espera.Ate(Web.WebDriver, 40, d => d.FindElements(By.Id("FrmMenuVoluntario")).Count > 0);
                         }
 
                         Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//*[@id=""btnEscala""]"));
                         Web.WebElement.Click();
 
-                        while (Web.WebDriver.FindElements(By.Id("FrmVoluntarioInscricoesConsultar")).Count == 0)
-                        {
-                            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = "Aguardando carregar..."; });
-                        }
+                        Status("Aguardando carregar...");
+                        Espera.Ate(Web.WebDriver, 40, d => d.FindElements(By.Id("FrmVoluntarioInscricoesConsultar")).Count > 0);
 
                         Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//*[@id=""btnNovaInscricao""]"));
                         Web.WebElement.Click();
 
-                        while (Web.WebDriver.FindElements(By.Id("FrmEventoAssociar")).Count == 0)
-                        {
-                            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = "Aguardando carregar..."; });
-                        }
+                        Status("Aguardando carregar...");
+                        Espera.Ate(Web.WebDriver, 40, d => d.FindElements(By.Id("FrmEventoAssociar")).Count > 0);
 
                         string convCpaCh = (bool)View.MW.Dispatcher.Invoke(() => View.ViewAcesso.rdbConv.IsChecked) ? "select2-chosen-1" : "select2-chosen-2";
 
@@ -135,7 +134,7 @@ namespace Proeis_RJ___RPA_Std.Windows
                             {
                                 Web.WebElement = Web.WebDriver.FindElement(By.Id(cabecalhoId));
 
-                                if (!string.IsNullOrEmpty(convCpa) && !string.IsNullOrEmpty(Web.WebElement.Text) && !Web.WebElement.Text.Contains(convCpa))
+                                if (!string.IsNullOrEmpty(convCpa) && !string.IsNullOrEmpty(Web.WebElement.Text) && !Web.WebElement.Text.ToUpper().Contains(convCpa.ToUpper()))
                                 {
                                     continue;
                                 }
@@ -145,51 +144,41 @@ namespace Proeis_RJ___RPA_Std.Windows
 
                                 foreach (IWebElement tr in tab)
                                 {
-                                    IList<IWebElement> td = tr.FindElements(By.TagName("td")).Count > 0 ? Web.WebElement.FindElements(By.TagName("td")) : null;
-
-                                    if (td?.Count >= 10)
+                                    try
                                     {
-                                        if (!string.IsNullOrEmpty(td[3]?.Text) && td[3].Text.ToUpper().Contains(evento.ToUpper()) && !string.IsNullOrEmpty(td[7]?.Text) && td[7].Text.ToUpper().Contains("RESERVA"))
+                                        IList<IWebElement> td = tr?.FindElements(By.TagName("td"))?.Count > 0 ? tr.FindElements(By.TagName("td")) : null;
+
+                                        if (td?.Count >= 10)
                                         {
-                                            IWebElement botao = td[9].FindElement(By.TagName("input"));
-                                            string botaoId = botao.GetAttribute("id");
+                                            if (!string.IsNullOrEmpty(td[3]?.Text) && td[3].Text.ToUpper().Contains(evento.ToUpper()) && !string.IsNullOrEmpty(td[7]?.Text) && td[7].Text.ToUpper().Contains("RESERVA"))
+                                            {
+                                                IWebElement botao = td[9].FindElement(By.TagName("input"));
+                                                string botaoId = botao.GetAttribute("id");
 
-                                            Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""{botaoId}""]"));
-                                            Web.WebElement.Click();
+                                                Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""{botaoId}""]"));
+                                                Web.WebElement.Click();
 
-                                            _ = new WebDriverWait(Web.WebDriver, TimeSpan.FromSeconds(20)).Until(d => AlertaOn(d));
+                                                Espera.Ate(Web.WebDriver, 40, d => Alerta.On(d));
 
-                                            IAlert alerta = Web.WebDriver.SwitchTo().Alert();
-                                            string alertaTxt = alerta.Text;
-                                            alerta.Accept();
+                                                IAlert alerta = Web.WebDriver.SwitchTo().Alert();
+                                                string alertaTxt = alerta.Text;
+                                                alerta.Accept();
+                                            }
                                         }
                                     }
+                                    catch (StaleElementReferenceException ex) //Elemento não existe.
+                                    {
+                                        Console.WriteLine(ex.Message);
+                                    }
+                                    
                                 }
                             }
                         }
                     }
 
-                    //SelectElement selectElement = new SelectElement(Web.WebElement);
-                    //selectElement.SelectByText("UNIVERSIDADE DO ESTADO DO NORTE FLUMINENSE");
-
                     break;
                 }
             }
-
         }
-
-        public bool AlertaOn(IWebDriver driver)
-        {
-            try
-            {
-                _ = driver.SwitchTo().Alert();
-                return true;
-            }
-            catch (NoAlertPresentException)
-            {
-                return false;
-            }
-        }
-
     }
 }

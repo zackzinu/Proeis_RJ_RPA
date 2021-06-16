@@ -88,13 +88,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Controller\Services\Alerta.cs" />
+    <Compile Include="Controller\Services\Espera.cs" />
     <Compile Include="Entities\Dias.cs" />
     <Compile Include="Entities\Horarios.cs" />
     <Compile Include="Entities\View.cs" />
-    <Compile Include="Windows\Acesso.xaml.cs">
+    <Compile Include="Views\Acesso.xaml.cs">
       <DependentUpon>Acesso.xaml</DependentUpon>
     </Compile>
-    <Page Include="View\MainWindow.xaml">
+    <Page Include="Views\MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -102,7 +104,6 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Controller\AssocVolunt.cs" />
     <Compile Include="Controller\Services\IniciaBrowser.cs" />
     <Compile Include="Controller\Interfaces\ILogon.cs" />
     <Compile Include="Controller\Services\LoginSite.cs" />
@@ -110,11 +111,11 @@
     <Compile Include="Entities\Filtro.cs" />
     <Compile Include="Entities\PaginasIds.cs" />
     <Compile Include="Entities\Web.cs" />
-    <Compile Include="View\MainWindow.xaml.cs">
+    <Compile Include="Views\MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Windows\Acesso.xaml">
+    <Page Include="Views\Acesso.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

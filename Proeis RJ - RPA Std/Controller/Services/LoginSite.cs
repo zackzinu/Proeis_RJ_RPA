@@ -88,21 +88,6 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
                             });
 
                             View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtCaptcha.IsEnabled = true; });
-
-                            //View.Exibir(() => {
-
-                            //    BitmapImage imgSource = new BitmapImage();
-                            //    imgSource.BeginInit();
-                            //    //imgSource.UriSource = new Uri(ImgPath);
-                            //    imgSource.StreamSource = stream1;
-                            //    imgSource.CacheOption = BitmapCacheOption.OnLoad;
-                            //    imgSource.EndInit();
-
-                            //    View.MW.imgCaptcha.Source = imgSource;
-                            //    View.MW.txtCaptcha.IsEnabled = true;
-                            //});
-
-
                         }
                     }
                 }
