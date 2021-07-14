@@ -11,7 +11,7 @@ using Proeis_RJ___RPA_Std.Entities;
 
 namespace Proeis_RJ___RPA_Std.Controller
 {
-    public partial class Autenticar
+    internal partial class Autenticar
     {
         public ILogon Logon { get; set; }
 
@@ -31,7 +31,7 @@ namespace Proeis_RJ___RPA_Std.Controller
                 View.ViewAcesso.txtCaptcha.IsEnabled = true;
                 View.ViewAcesso.btnAcao.IsEnabled = true;
                 View.ViewAcesso.txtCaptcha.KeyDown += TxtCaptcha_KeyDown;
-                View.ViewAcesso.btnAcao.Click += BtnAcao_Click; ;
+                View.ViewAcesso.btnAcao.Click += BtnAcao_Click;
             });
 
         }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Proeis_RJ___RPA_Std.Entities
 {
-    public abstract class Web
+    internal abstract class Web
     {
         public static IWebDriver WebDriver { get; set; }
         public static IWebElement WebElement { get; set; }

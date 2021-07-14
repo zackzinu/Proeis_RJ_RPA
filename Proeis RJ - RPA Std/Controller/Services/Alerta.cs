@@ -9,7 +9,7 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
 {
     public static class Alerta
     {
-        public static bool On(IWebDriver driver)
+        internal static bool On(IWebDriver driver)
         {
             try
             {

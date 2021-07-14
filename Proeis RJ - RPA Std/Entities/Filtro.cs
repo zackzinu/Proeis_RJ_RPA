@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Proeis_RJ___RPA_Std.Entities
 {
-    public abstract class Filtro
+    internal abstract class Filtro
     {
         public string Convenio { get; set; }
         public string CPA { get; set; }

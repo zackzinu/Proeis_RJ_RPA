@@ -10,7 +10,7 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
 {
     public static class Espera
     {
-        public static void Ate(IWebDriver driver, int seg, Func<IWebDriver, bool> func)
+        internal static void Ate(IWebDriver driver, int seg, Func<IWebDriver, bool> func)
         {
             _ = new WebDriverWait(driver, TimeSpan.FromSeconds(seg)).Until(func);
         }

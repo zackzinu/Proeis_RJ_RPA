@@ -1,0 +1,26 @@
+﻿<Grid x:Class="Proeis_RJ___RPA_Std.Views.Autenticacao"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Proeis_RJ___RPA_Std.Views"
+        mc:Ignorable="d"
+        Height="500" Width="700" Background="White">
+
+    <Label x:Name="lblAut" Content="Chave de Acesso" Margin="10,10,10,0" VerticalAlignment="Top" Height="61" HorizontalContentAlignment="Center" FontSize="36"/>
+    <PasswordBox x:Name="txtAut" Height="64" Margin="10,76,10,0" VerticalAlignment="Top" PasswordChar="*" Password="" FontSize="36" HorizontalContentAlignment="Center"/>
+
+    <Label x:Name="lblUsuario" Content="Usuário" Margin="10,185,10,0" VerticalAlignment="Top" Height="61" HorizontalContentAlignment="Center" FontSize="36"/>
+    <TextBox x:Name="txtUsuario" Height="50" Margin="10,246,10,0" VerticalAlignment="Top" FontSize="36" HorizontalContentAlignment="Center"/>
+
+    <Label x:Name="lblSenha" Content="Senha" Margin="10,301,10,0" VerticalAlignment="Top" Height="61" HorizontalContentAlignment="Center" FontSize="36"/>
+    <PasswordBox x:Name="txtSenha" Height="51" Margin="10,362,10,0" VerticalAlignment="Top" PasswordChar="*" Password="" FontSize="36" HorizontalContentAlignment="Center"/>
+
+
+    <Button x:Name="btnAut" Content="Acessar" Width="176" Height="38" FontSize="20" Click="BtnAut_Click"  HorizontalAlignment="Center" VerticalAlignment="Center" Margin="262,452,262,10"/>
+    <Rectangle HorizontalAlignment="Left" Height="16" Margin="10,145,0,0" VerticalAlignment="Top"  Width="680" Fill="#FF2196F3" RadiusX="10" RadiusY="10">
+        <Rectangle.Effect>
+            <DropShadowEffect BlurRadius="6" Direction="-90"></DropShadowEffect>
+        </Rectangle.Effect>
+    </Rectangle>
+</Grid>

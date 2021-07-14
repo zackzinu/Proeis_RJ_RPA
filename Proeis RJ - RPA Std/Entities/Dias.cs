@@ -11,7 +11,7 @@ using System.Windows.Controls;
 
 namespace Proeis_RJ___RPA_Std.Entities
 {
-    public class Dias
+    internal class Dias
     {
         public ObservableCollection<Dt> Dts => DtsLst();
 
@@ -22,7 +22,7 @@ namespace Proeis_RJ___RPA_Std.Entities
             int dias = (int)diaAtual;
             DateTime dom = hj.AddDays(-dias);
 
-            List<DateTime> dts = Enumerable.Range(0, 8).Select(d => dom.AddDays(d)).Where(d => d >= hj).ToList();
+            List<DateTime> dts = Enumerable.Range(0, 15).Select(d => dom.AddDays(d)).Where(d => d >= hj).ToList();
 
             ObservableCollection<Dt> dtLst = new ObservableCollection<Dt>();
 

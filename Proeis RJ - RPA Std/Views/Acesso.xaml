@@ -1,5 +1,4 @@
 ﻿<Grid x:Name="GdPrincipal" x:Class="Proeis_RJ___RPA_Std.Views.Acesso"
-      
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,14 +7,14 @@
         xmlns:local="clr-namespace:Proeis_RJ___RPA_Std.Views"
         mc:Ignorable="d"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        Height="Auto" Width="Auto" Background="White">
+        Height="409.582" Width="Auto" Background="White" IsEnabled="True">
 
     <Grid.Resources>
         <viewmodel:Horarios x:Key="Hrs"></viewmodel:Horarios>
         <viewmodel:Dias x:Key="Dts"></viewmodel:Dias>
     </Grid.Resources>
 
-    <Button x:Name="btnAcao" Content="Iniciar" Style="{StaticResource MaterialDesignFlatButton}" HorizontalAlignment="Left" Margin="375,354,0,0" VerticalAlignment="Top" Cursor="Hand" Height="40" Width="130" IsEnabled="False"/>
+    <Button x:Name="btnAcao" Content="Iniciar" Style="{StaticResource MaterialDesignFlatButton}" Margin="387,370,10,-0.418" VerticalAlignment="Top" Cursor="Hand" Height="40" IsEnabled="False"/>
     <TextBox x:Name="txtCaptcha" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="30" Margin="10,168,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261" IsEnabled="False"/>
     <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="73" Margin="10,47,0,0" VerticalAlignment="Top" Width="261">
         <Image x:Name="imgCaptcha" Stretch="UniformToFill" Margin="9"/>
@@ -23,9 +22,9 @@
     <Label x:Name="lblCaptcha" HorizontalAlignment="Left" Height="29" Margin="10,134,0,0" VerticalAlignment="Top" Width="261" Content="Digite o Captcha:"/>
 
     <Label x:Name="lblConvCpa" HorizontalAlignment="Left" Height="29" Margin="10,214,0,0" VerticalAlignment="Top" Width="261" Content="Digite o Conv. ou CPA:"/>
-    <TextBox x:Name="txtConvCpa" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="SEGURANÇA PRESENTE" Height="Auto" Margin="10,243,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
+    <TextBox x:Name="txtConvCpa" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="10,243,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
 
-    <TextBlock x:Name="txtStatus" HorizontalAlignment="Left" Height="26" Margin="10,10,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="261" Text="Status."/>
+    <TextBlock x:Name="txtStatus" HorizontalAlignment="Left" Height="26" Margin="10,10,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="261" Text="Bem-Vindo (a)"/>
 
     <ListBox x:Name="lstDias" DataContext="{Binding Source={StaticResource Dts}}" ItemsSource="{Binding Path=Dts}" ScrollViewer.VerticalScrollBarVisibility="Auto" Height="284" Margin="359,38,10.226,0" VerticalAlignment="Top" ScrollViewer.HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" ScrollViewer.CanContentScroll="True">
         <ListBox.Resources>
@@ -43,16 +42,24 @@
         </ListBox.ItemTemplate>
     </ListBox>
 
-    <ComboBox x:Name="horario" DataContext="{Binding Source={StaticResource Hrs}}" ItemsSource="{Binding Path=Hrs}" HorizontalAlignment="Left" Margin="359,8,0,0" VerticalAlignment="Top" Width="130" IsReadOnly="True" DisplayMemberPath="Valor" SelectedValuePath="Id" SelectedIndex="0"/>
+    <Grid Height="32" Margin="438,327,0,0" VerticalAlignment="Top">
+        <CheckBox x:Name="cbReserva" Content="Reserva" Margin="10,10,17,0" VerticalAlignment="Top" IsChecked="True"/>
+    </Grid>
+
+    <ComboBox x:Name="horario" DataContext="{Binding Source={StaticResource Hrs}}" ItemsSource="{Binding Path=Hrs}" Margin="359,8,10,0" VerticalAlignment="Top" IsReadOnly="True" DisplayMemberPath="Valor" SelectedValuePath="Id" SelectedIndex="0"/>
     <Grid HorizontalAlignment="Left" Height="32" Margin="10,290,0,0" VerticalAlignment="Top" Width="261">
         <RadioButton x:Name="rdbConv" Content="Convênio" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" IsChecked="True"/>
         <RadioButton x:Name="rdbCpa" Content="CPA" HorizontalAlignment="Left" Margin="108,10,0,0" VerticalAlignment="Top"/>
     </Grid>
 
-    <TextBox x:Name="txtEvento" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="CAXIAS PRESENTE POG" Height="Auto" Margin="10,330,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
+    <TextBox x:Name="txtEvento" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="10,330,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
 
-
-
+    <Label x:Name="lblHrs" HorizontalAlignment="Left" Height="29" Margin="10,375,0,0" VerticalAlignment="Top" Width="42" Content="Horas:"/>
+    <TextBox x:Name="txtHrs" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="57,375,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="214"/>
+    <Grid HorizontalAlignment="Left" Height="59" Margin="287,351,0,-0.418" VerticalAlignment="Top" Width="95">
+        <RadioButton x:Name="tel1" Content="Escalas Insc." HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top" IsChecked="True" Width="95"/>
+        <RadioButton x:Name="tel2" Content="Assoc. Volunt." HorizontalAlignment="Left" Margin="0,33,0,0" VerticalAlignment="Top" Width="95"/>
+    </Grid>
 
 </Grid>
 

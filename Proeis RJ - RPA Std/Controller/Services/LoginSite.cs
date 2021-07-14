@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using AForge.Imaging.Filters;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Firefox;
 using Tesseract;
@@ -23,12 +22,12 @@ using System.Windows.Threading;
 
 namespace Proeis_RJ___RPA_Std.Controller.Services
 {
-    public class LoginSite : ILogon
+    internal class LoginSite : ILogon
     {
         private string Usuario { get; set; }
         private string Senha { get; set; }
         private string Site { get; set; }
-        public string ImgPath { get { return @"C:\Users\Public\Pictures\img.png"; } }
+        public string ImgPath => @"C:\Users\Public\Pictures\img.png";
 
         public LoginSite(string usuario, string senha, string site)
         {
@@ -47,7 +46,8 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
 
         public void CaptchaExibir()
         {
-            View.MW.Dispatcher.Invoke(() => View.ViewAcesso.imgCaptcha.Source = null);
+            Thread.Sleep(2000);
+            View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.imgCaptcha.Source = null; });
             //Dispatcher.CurrentDispatcher.Invoke(() => View.ViewAcesso.imgCaptcha.Source = null);
 
             //View.Exibir(() => View.MW.imgCaptcha.Source = null);
@@ -55,6 +55,8 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
             File.Delete(ImgPath);
 
             Web.WebElement = Web.WebDriver.FindElement(By.XPath("//div[@id='captcha']/div"));
+
+
 
             Point location = Web.WebElement.Location;
 

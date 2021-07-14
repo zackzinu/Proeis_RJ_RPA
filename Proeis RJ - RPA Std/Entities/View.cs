@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Proeis_RJ___RPA_Std.Entities
 {
-    public static class View
+    internal static class View
     {
         public static Acesso ViewAcesso;
         public static MainWindow MW;
