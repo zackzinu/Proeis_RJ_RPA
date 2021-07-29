@@ -1,4 +1,5 @@
-﻿using Proeis_RJ___RPA_Std.Entities;
+﻿using Microsoft.Win32;
+using Proeis_RJ___RPA_Std.Entities;
 using Proeis_RJ___RPA_Std.Validator;
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,52 @@ namespace Proeis_RJ___RPA_Std.Views
         public Autenticacao()
         {
             InitializeComponent();
+
+            txtAut.Password = GetValue("Key");
+            txtUsuario.Text = GetValue("User");
+            txtSenha.Password = GetValue("Pass");
+        }
+
+        private const string pthKey = "SOFTWARE\\SystemEnv\\Config\\Ex\\Lic\\Count";
+
+        private void SetKey(string key)
+        {
+            using (RegistryKey registryKey = Registry.CurrentUser.CreateSubKey(pthKey, true))
+            {
+                registryKey.SetValue("Key", key);
+            }
+        }
+
+        private void SetUser(string user)
+        {
+            using (RegistryKey registryKey = Registry.CurrentUser.CreateSubKey(pthKey, true))
+            {
+                registryKey.SetValue("User", user);
+            }
+        }
+
+        private void SetPass(string pass)
+        {
+            using (RegistryKey registryKey = Registry.CurrentUser.CreateSubKey(pthKey, true))
+            {
+                registryKey.SetValue("Pass", pass);
+            }
+        }
+
+        private string GetValue(string value)
+        {
+            if (Registry.CurrentUser.OpenSubKey(pthKey) != null)
+            {
+                try
+                {
+                    using (RegistryKey registryKey = Registry.CurrentUser.OpenSubKey(pthKey))
+                    {
+                        return (string)registryKey.GetValue(value, "");
+                    }
+                }
+                catch (Exception) { }
+            }
+            return "";
         }
 
         private void BtnAut_Click(object sender, RoutedEventArgs e)
@@ -32,10 +79,14 @@ namespace Proeis_RJ___RPA_Std.Views
             {
                 if (!LicUso.ValidaChave(txtAut.Password))
                 {
-                    lblAut.Content = "Chave incorreta ou inválida! Tente novamente.";
+                    lblAut.Content = "Chave incorreta ou inválida!";
                     txtAut.Password = "";
                     return;
                 }
+
+                SetKey(txtAut.Password);
+                SetUser(txtUsuario.Text);
+                SetPass(txtSenha.Password);
 
                 Acesso acesso = new Acesso();
                 View.MW.GdPrincipal.Children.Clear();

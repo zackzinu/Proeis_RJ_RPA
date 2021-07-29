@@ -35,7 +35,7 @@ namespace Proeis_RJ___RPA_Std.Views
             Autenticacao autenticacao = new Autenticacao();
             View.MW.GdPrincipal.Children.Clear();
             _ = View.MW.GdPrincipal.Children.Add(autenticacao);
-                 
+
         }
     }
 }

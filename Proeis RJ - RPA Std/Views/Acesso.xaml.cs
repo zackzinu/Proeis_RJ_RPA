@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -36,11 +37,23 @@ namespace Proeis_RJ___RPA_Std.Views
         {
             InitializeComponent();
             View.ViewAcesso = this;
+            View.MW.Title = $"BOT Proeis RJ - Ambiente de produção - Versão de teste {Assembly.GetExecutingAssembly().GetName().Version}";
+
+            Task relogioTask = new Task(() => Relogio());
+            relogioTask.Start();
         }
 
         internal void Status(string txt)
         {
             View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtStatus.Text = txt; });
+        }
+
+        internal void Relogio()
+        {
+            while (true)
+            {
+                View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtRelogio.Text = DateTime.Now.ToString("hh:mm:ss:fff"); });
+            }
         }
 
         public void Click(object sender, RoutedEventArgs e, string usuario = "", string senha = "")
@@ -81,7 +94,7 @@ namespace Proeis_RJ___RPA_Std.Views
 
             List<DateTime> lst = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.lstDias.Items.SourceCollection.Cast<Dt>().Where(x => x.IsChecked == true).Select(x => x.Dia).ToList());
 
-            Status("Aguardando o horário selecionado...");
+            Status($"Aguardando o horário...");
 
             while (true)
             {
@@ -98,12 +111,12 @@ namespace Proeis_RJ___RPA_Std.Views
 
                     if ((bool)View.MW.Dispatcher.Invoke(() => View.ViewAcesso.tel2.IsChecked))
                     {
-                        AssocVolunt();
-                        convCpa = Filtrar(lst[0]);
+                        convCpa = AssocVolunt();
+                        Filtrar(lst[0]);
                         saltar = true;
                     }
 
-                    Status("Próx. do horário. Esperando...");
+                    Status($"Próx. do horário. Esperando...");
                     while (!(horario.Id == DateTime.Now.Hour)) { }
 
                     iniciar = true;
@@ -115,84 +128,99 @@ namespace Proeis_RJ___RPA_Std.Views
 
                 if (iniciar) //(horario.Id == DateTime.Now.Hour) //<- CORRETO
                 {
+                    string txtAtrasoMs = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtAtrasoMs.Text);
+                    int atrasoMs = string.IsNullOrEmpty(txtAtrasoMs) ? 0 : int.Parse(txtAtrasoMs);
+
+                    Thread.Sleep(atrasoMs);
+
                     foreach (DateTime dia in lst)
                     {
-                        if (!saltar)
+                        try
                         {
-                            convCpa = Filtrar(dia);
-                        }
-
-                        saltar = false;
-
-                        Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""btnConsultar""]"));
-                        Web.WebElement.Click();
-
-                        string evento = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtEvento.Text);
-
-                        string hrs = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtHrs.Text);
-
-                        for (int i = 0; i < 99; i++)
-                        {
-                            string cabecalhoId = $"accordionConvenio_Pane_{i}_header_lnkConvenio";
-                            string tabelaId = $"accordionConvenio_Pane_{i}_content_GridView1";
-
-                            if (Web.WebDriver.FindElements(By.Id(cabecalhoId)).Count > 0)
+                            if (!saltar)
                             {
-                                Web.WebElement = Web.WebDriver.FindElement(By.Id(cabecalhoId));
+                                convCpa = AssocVolunt();
+                            }
 
-                                if (!string.IsNullOrEmpty(convCpa) && !string.IsNullOrEmpty(Web.WebElement.Text) && !Web.WebElement.Text.ToUpper().Contains(convCpa.ToUpper()))
+                            Filtrar(dia);
+
+                            saltar = true;
+
+                            Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""btnConsultar""]"));
+                            Web.WebElement.Click();
+
+                            string evento = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtEvento.Text);
+
+                            string hrs = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtHrs.Text);
+
+                            for (int i = 0; i < 99; i++)
+                            {
+                                string cabecalhoId = $"accordionConvenio_Pane_{i}_header_lnkConvenio";
+                                string tabelaId = $"accordionConvenio_Pane_{i}_content_GridView1";
+
+                                if (Web.WebDriver.FindElements(By.Id(cabecalhoId)).Count > 0)
                                 {
-                                    continue;
-                                }
+                                    Web.WebElement = Web.WebDriver.FindElement(By.Id(cabecalhoId));
 
-                                ReadOnlyCollection<IWebElement> elements = Web.WebDriver.FindElements(By.Id(tabelaId));
-
-                                if (elements.Count > 0)
-                                {
-                                    Web.WebElement = Web.WebDriver.FindElement(By.Id(tabelaId));
-                                    IList<IWebElement> tab = Web.WebElement.FindElements(By.TagName("tr")).Count > 0 ? Web.WebElement.FindElements(By.TagName("tr")) : null;
-
-                                    foreach (IWebElement tr in tab)
+                                    if (!string.IsNullOrEmpty(convCpa) && !string.IsNullOrEmpty(Web.WebElement.Text) && !Web.WebElement.Text.ToUpper().Contains(convCpa.ToUpper()))
                                     {
-                                        try
+                                        continue;
+                                    }
+
+                                    ReadOnlyCollection<IWebElement> elements = Web.WebDriver.FindElements(By.Id(tabelaId));
+
+                                    if (elements.Count > 0)
+                                    {
+                                        Web.WebElement = Web.WebDriver.FindElement(By.Id(tabelaId));
+                                        IList<IWebElement> tab = Web.WebElement.FindElements(By.TagName("tr")).Count > 0 ? Web.WebElement.FindElements(By.TagName("tr")) : null;
+
+                                        foreach (IWebElement tr in tab)
                                         {
-                                            IList<IWebElement> td = tr?.FindElements(By.TagName("td"))?.Count > 0 ? tr.FindElements(By.TagName("td")) : null;
-
-                                            if (td?.Count >= 10)
+                                            try
                                             {
-                                                if (!string.IsNullOrEmpty(hrs) && !hrs.Contains(td[1].Text.Substring(0, td[1].Text.IndexOf(":"))))
+                                                IList<IWebElement> td = tr?.FindElements(By.TagName("td"))?.Count > 0 ? tr.FindElements(By.TagName("td")) : null;
+
+                                                if (td?.Count >= 10)
                                                 {
-                                                    continue;
-                                                };
+                                                    if (!string.IsNullOrEmpty(hrs) && !hrs.Contains(td[1].Text.Substring(0, td[1].Text.IndexOf(":"))))
+                                                    {
+                                                        continue;
+                                                    };
 
-                                                if (!(bool)View.MW.Dispatcher.Invoke(() => View.ViewAcesso.cbReserva.IsChecked) && !string.IsNullOrEmpty(td[7].Text) && td[7].Text.ToUpper().Contains("RESERVA"))
-                                                {
-                                                    continue;
-                                                };
+                                                    if (!(bool)View.MW.Dispatcher.Invoke(() => View.ViewAcesso.cbReserva.IsChecked) && !string.IsNullOrEmpty(td[7].Text) && td[7].Text.ToUpper().Contains("RESERVA"))
+                                                    {
+                                                        continue;
+                                                    };
 
-                                                if (string.IsNullOrEmpty(evento) || (!string.IsNullOrEmpty(td[3].Text) && evento.ToUpper().Contains(td[3].Text.ToUpper())))
-                                                {
-                                                    IWebElement botao = td[9].FindElement(By.TagName("input"));
-                                                    string botaoId = botao.GetAttribute("id");
+                                                    if (string.IsNullOrEmpty(evento) || (!string.IsNullOrEmpty(td[3].Text) && evento.ToUpper().Contains(td[3].Text.ToUpper())))
+                                                    {
+                                                        IWebElement botao = td[9].FindElement(By.TagName("input"));
+                                                        string botaoId = botao.GetAttribute("id");
 
-                                                    Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""{botaoId}""]"));
-                                                    Web.WebElement.Click();
+                                                        Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""{botaoId}""]"));
+                                                        Web.WebElement.Click();
 
-                                                    Espera.Ate(Web.WebDriver, 40, d => Alerta.On(d));
+                                                        Espera.Ate(Web.WebDriver, 40, d => Alerta.On(d));
 
-                                                    IAlert alerta = Web.WebDriver.SwitchTo().Alert();
-                                                    string alertaTxt = alerta.Text;
-                                                    alerta.Accept();
+                                                        IAlert alerta = Web.WebDriver.SwitchTo().Alert();
+                                                        string alertaTxt = alerta.Text;
+                                                        Console.WriteLine(alertaTxt);
+                                                        alerta.Accept();
+                                                    }
                                                 }
                                             }
-                                        }
-                                        catch (StaleElementReferenceException ex) //Elemento não existe.
-                                        {
-                                            Console.WriteLine("Elemento não localizado. " + ex.Message);
+                                            catch (StaleElementReferenceException ex) //Elemento não existe.
+                                            {
+                                                Console.WriteLine("Elemento não localizado. " + ex.Message);
+                                            }
                                         }
                                     }
                                 }
                             }
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(ex.Message);
                         }
                     }
 
@@ -218,17 +246,14 @@ namespace Proeis_RJ___RPA_Std.Views
             Espera.Ate(Web.WebDriver, 40, d => d.FindElements(By.Id("FrmVoluntarioInscricoesConsultar")).Count > 0);
         }
 
-        internal void AssocVolunt()
+        internal string AssocVolunt()
         {
             Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//*[@id=""btnNovaInscricao""]"));
             Web.WebElement.Click();
 
             Status("Aguardando carregar...");
             Espera.Ate(Web.WebDriver, 40, d => d.FindElements(By.Id("FrmEventoAssociar")).Count > 0);
-        }
 
-        internal string Filtrar(DateTime dia)
-        {
             string convCpaCh = (bool)View.MW.Dispatcher.Invoke(() => View.ViewAcesso.rdbConv.IsChecked) ? "select2-chosen-1" : "select2-chosen-2";
 
             Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""{convCpaCh}""]"));
@@ -241,16 +266,17 @@ namespace Proeis_RJ___RPA_Std.Views
             Web.WebElement.SendKeys(convCpa);
             Web.WebElement.SendKeys(Keys.Enter);
 
-            //Seleciona a data
+            return convCpa;
+        }
+
+        internal void Filtrar(DateTime dia)
+        {
             Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""ddlDataEvento""]"));
             Web.WebElement.Click();
 
             SelectElement selectElement = new SelectElement(Web.WebDriver.FindElement(By.Name("ddlDataEvento")));
             string dt = dia.ToString("yyyy-MM-dd");
             selectElement.SelectByText(dt);
-            //
-
-            return convCpa;
         }
     }
 }

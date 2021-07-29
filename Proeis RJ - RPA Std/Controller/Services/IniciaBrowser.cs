@@ -8,7 +8,7 @@ using OpenQA.Selenium.Firefox;
 
 namespace Proeis_RJ___RPA_Std.Controller.Services
 {
-    abstract class IniciaBrowser
+    internal abstract class IniciaBrowser
     {
         protected internal static IWebDriver IniciarBrowser()
         {
@@ -16,6 +16,11 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
             {
                 BrowserExecutableLocation = @"C:\Program Files\Mozilla Firefox\firefox.exe",
             };
+
+            FirefoxProfile firefoxProfile = new FirefoxProfile();
+            firefoxProfile.SetPreference("browser.privatebrowsing.autostart", true);
+
+            options.Profile = firefoxProfile;
             options.AddArgument("--start-maximized");
             options.AddArgument("--disable-notifications");
 

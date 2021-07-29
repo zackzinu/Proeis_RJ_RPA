@@ -8,6 +8,8 @@ using OpenQA.Selenium.Firefox;
 using System.Windows.Input;
 using Proeis_RJ___RPA_Std.Controller.Interfaces;
 using Proeis_RJ___RPA_Std.Entities;
+using System.Text.RegularExpressions;
+using System.Windows;
 
 namespace Proeis_RJ___RPA_Std.Controller
 {
@@ -26,14 +28,34 @@ namespace Proeis_RJ___RPA_Std.Controller
             Logon.CaptchaExibir();
             Logon.Preencher1();
 
+
             View.MW.Dispatcher.Invoke(() =>
             {
-                View.ViewAcesso.txtCaptcha.IsEnabled = true;
-                View.ViewAcesso.btnAcao.IsEnabled = true;
+                DataObject.AddPastingHandler(View.ViewAcesso.txtAtrasoMs, OnPaste);
                 View.ViewAcesso.txtCaptcha.KeyDown += TxtCaptcha_KeyDown;
                 View.ViewAcesso.btnAcao.Click += BtnAcao_Click;
+                View.ViewAcesso.txtAtrasoMs.PreviewTextInput += TxtAtrasoMs_KeyDown;
+
+                View.ViewAcesso.txtCaptcha.IsEnabled = true;
+                View.ViewAcesso.btnAcao.IsEnabled = true;
+                View.ViewAcesso.txtAtrasoMs.IsEnabled = true;
             });
 
+        }
+
+        private void OnPaste(object sender, DataObjectPastingEventArgs e)
+        {
+            e.CancelCommand();
+            //var isText = e.SourceDataObject.GetDataPresent(DataFormats.UnicodeText, true);
+            //if (!isText) return;
+            //var text = e.SourceDataObject.GetData(DataFormats.UnicodeText) as string;
+        }
+
+        private void TxtAtrasoMs_KeyDown(object sender, TextCompositionEventArgs e)
+        {
+            Regex regex = new Regex("^[0-9]+$");
+
+            e.Handled = !regex.IsMatch(e.Text);
         }
 
         private void BtnAcao_Click(object sender, System.Windows.RoutedEventArgs e)

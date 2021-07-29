@@ -38,7 +38,7 @@ namespace Proeis_RJ___RPA_Std.Validator
 
         internal static bool ValidaChave(string chave)
         {
-            string dtLimite = "23-07-2021";
+            string dtLimite = "15-08-2021";
 
             if (chave == "CASC1258XIZAC963AF" && DateTime.ParseExact(dtLimite, "dd-MM-yyyy", CultureInfo.CreateSpecificCulture("pt-BR")) >= DateTime.Now)
             {

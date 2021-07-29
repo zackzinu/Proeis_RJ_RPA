@@ -10,7 +10,7 @@ using System.Windows;
 [assembly: AssemblyTitle("Proeis RJ - RPA Std - BETA")]
 [assembly: AssemblyDescription("Criado por Thyago Fideles")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Thyago Fideles")]
+[assembly: AssemblyCompany("ZINU")]
 [assembly: AssemblyProduct("Proeis RJ - RPA Std")]
 [assembly: AssemblyCopyright("Copyright ©  2021")]
 [assembly: AssemblyTrademark("ZINU")]
@@ -51,5 +51,5 @@ using System.Windows;
 // É possível especificar todos os valores ou usar como padrão os Números de Build e da Revisão
 // usando o "*" como mostrado abaixo:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.0.0.1")]
-[assembly: AssemblyFileVersion("1.0.0.1")]
+[assembly: AssemblyVersion("1.0.0.5")]
+[assembly: AssemblyFileVersion("1.0.0.5")]
