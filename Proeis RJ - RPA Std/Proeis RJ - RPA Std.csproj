@@ -116,6 +116,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Controller\Services\Alerta.cs" />
+    <Compile Include="Controller\Services\AtrasoMs.cs" />
     <Compile Include="Controller\Services\Espera.cs" />
     <Compile Include="Entities\Dias.cs" />
     <Compile Include="Entities\Horarios.cs" />

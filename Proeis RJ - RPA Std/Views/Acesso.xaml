@@ -7,19 +7,19 @@
         xmlns:local="clr-namespace:Proeis_RJ___RPA_Std.Views"
         mc:Ignorable="d"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        Height="443.36" Width="Auto" Background="White" IsEnabled="True">
+        Height="476.693" Width="Auto" Background="White" IsEnabled="True" d:DesignWidth="563">
 
     <Grid.Resources>
         <viewmodel:Horarios x:Key="Hrs"></viewmodel:Horarios>
         <viewmodel:Dias x:Key="Dts"></viewmodel:Dias>
     </Grid.Resources>
 
-    <Button x:Name="btnAcao" Content="Iniciar" Style="{StaticResource MaterialDesignFlatButton}" Margin="387,398,10,0" VerticalAlignment="Top" Cursor="Hand" Height="40" IsEnabled="False"/>
-    <TextBox x:Name="txtCaptcha" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="30" Margin="10,179,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261" IsEnabled="False"/>
-    <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="80" Margin="10,60,0,0" VerticalAlignment="Top" Width="261">
+    <Button x:Name="btnAcao" Content="Iniciar" Style="{StaticResource MaterialDesignFlatButton}" Margin="404,433,10,0" VerticalAlignment="Top" Cursor="Hand" Height="40" IsEnabled="False" BorderBrush="#FF1578DA" BorderThickness="1,1,0,0"/>
+    <TextBox x:Name="txtCaptcha" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="30" Margin="10,179,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261" IsEnabled="False" FontSize="18"/>
+    <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="80" Margin="10,60,0,0" VerticalAlignment="Top" Width="261" CornerRadius="6">
         <Image x:Name="imgCaptcha" Stretch="UniformToFill" Margin="9"/>
     </Border>
-    <Label x:Name="lblCaptcha" HorizontalAlignment="Left" Height="29" Margin="10,145,0,0" VerticalAlignment="Top" Width="261" Content="Digite o Captcha:"/>
+    <Label x:Name="lblCaptcha" HorizontalAlignment="Left" Height="29" Margin="10,145,0,0" VerticalAlignment="Top" Width="261" Content="Digite o Captcha (não use o navegador):"/>
 
     <Label x:Name="lblConvCpa" HorizontalAlignment="Left" Height="29" Margin="10,214,0,0" VerticalAlignment="Top" Width="261" Content="Digite o Convênio ou CPA:"/>
     <TextBox x:Name="txtConvCpa" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="10,243,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
@@ -28,7 +28,7 @@
 
     <TextBlock x:Name="txtStatus" HorizontalAlignment="Left" Height="26" Margin="10,30,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="261" Text="Bem-Vindo (a)"/>
 
-    <ListBox x:Name="lstDias" DataContext="{Binding Source={StaticResource Dts}}" ItemsSource="{Binding Path=Dts}" ScrollViewer.VerticalScrollBarVisibility="Auto" Height="284" Margin="359,72,10,0" VerticalAlignment="Top" ScrollViewer.HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" ScrollViewer.CanContentScroll="True">
+    <ListBox x:Name="lstDias" DataContext="{Binding Source={StaticResource Dts}}" ItemsSource="{Binding Path=Dts}" ScrollViewer.VerticalScrollBarVisibility="Auto" Height="276" Margin="359,93,10,0" VerticalAlignment="Top" ScrollViewer.HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" ScrollViewer.CanContentScroll="True">
         <ListBox.Resources>
             <Style TargetType="ScrollBar">
                 <Setter Property="Background" Value="#FF1174AC" />
@@ -44,27 +44,30 @@
         </ListBox.ItemTemplate>
     </ListBox>
 
-    <Label Margin="359,43,0,376.36" HorizontalAlignment="Left" Width="88">Atraso em ms:</Label>
-    <TextBox x:Name="txtAtrasoMs" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="24" Margin="452,43,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="65" IsEnabled="False" MaxLength="8"/>
+    <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="50" Margin="359,38,0,0" VerticalAlignment="Top" Width="199" CornerRadius="6"/>
+    <Label Margin="359,48,0,404.693" HorizontalAlignment="Left" Width="83">Atraso em ms:</Label>
+    <TextBox x:Name="txtAtrasoMs" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="24" Margin="447,48,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="106" IsEnabled="False" MaxLength="8"/>
 
-    <Grid Height="32" Margin="428,361,10,0" VerticalAlignment="Top">
-        <CheckBox x:Name="cbReserva" Content="Reserva" Margin="10,10,17,0" VerticalAlignment="Top" IsChecked="True"/>
+    <Grid Height="32" Margin="414,374,10,0" VerticalAlignment="Top">
+        <CheckBox x:Name="cbReserva" Content="Permitir vaga reserva" VerticalAlignment="Center" IsChecked="True" HorizontalAlignment="Center" HorizontalContentAlignment="Center"/>
     </Grid>
 
     <ComboBox x:Name="horario" DataContext="{Binding Source={StaticResource Hrs}}" ItemsSource="{Binding Path=Hrs}" Margin="359,8,10,0" VerticalAlignment="Top" IsReadOnly="True" DisplayMemberPath="Valor" SelectedValuePath="Id" SelectedIndex="0"/>
-    <Grid HorizontalAlignment="Left" Height="32" Margin="10,290,0,0" VerticalAlignment="Top" Width="261">
-        <RadioButton x:Name="rdbConv" Content="Convênio" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" IsChecked="True"/>
-        <RadioButton x:Name="rdbCpa" Content="CPA" HorizontalAlignment="Left" Margin="108,10,0,0" VerticalAlignment="Top"/>
+    <Grid HorizontalAlignment="Left" Height="55" Margin="10,290,0,0" VerticalAlignment="Top" Width="261">
+        <Label Margin="0,0,0,30">Pesquisar por:</Label>
+        <RadioButton x:Name="rdbConv" Content="Convênio" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" IsChecked="True"/>
+        <RadioButton x:Name="rdbCpa" Content="CPA" HorizontalAlignment="Left" Margin="104,27,0,0" VerticalAlignment="Top"/>
     </Grid>
 
-    <Label Margin="10,345,462,74.36">Evento:</Label>
+    <Label Margin="10,350,292,102.693">Evento(s) (Separados por vírgulas):</Label>
     <TextBox x:Name="txtEvento" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="10,374,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261"/>
 
-    <Label x:Name="lblHrs" HorizontalAlignment="Left" Height="29" Margin="10,404,0,0" VerticalAlignment="Top" Width="42" Content="Horas:"/>
-    <TextBox x:Name="txtHrs" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="57,404,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="214"/>
-    <Grid HorizontalAlignment="Left" Height="59" Margin="287,379,0,0" VerticalAlignment="Top" Width="95">
-        <RadioButton x:Name="tel1" Content="Escalas Insc." HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top" IsChecked="True" Width="95"/>
-        <RadioButton x:Name="tel2" Content="Assoc. Volunt." HorizontalAlignment="Left" Margin="0,33,0,0" VerticalAlignment="Top" Width="95"/>
+    <Label x:Name="lblHrs" HorizontalAlignment="Left" Height="29" Margin="10,404,0,0" VerticalAlignment="Top" Width="214" Content="Horário(s) (Separar por vírgulas):"/>
+    <TextBox x:Name="txtHrs" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignTextBoxBase}" Text="" Height="Auto" Margin="10,433,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="214"/>
+    <Grid HorizontalAlignment="Left" Height="73" Margin="287,404,0,-0.307" VerticalAlignment="Top" Width="95">
+        <Label Margin="0,0,0,46" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FontWeight="Bold">Tela de espera:</Label>
+        <RadioButton x:Name="tel1" Content="Escalas Insc." HorizontalAlignment="Left" Margin="0,27,0,0" VerticalAlignment="Top" IsChecked="True" Width="95"/>
+        <RadioButton x:Name="tel2" Content="Assoc. Volunt." HorizontalAlignment="Left" Margin="0,50,0,0" VerticalAlignment="Top" Width="95"/>
     </Grid>
 
 </Grid>

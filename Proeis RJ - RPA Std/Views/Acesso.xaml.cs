@@ -52,7 +52,7 @@ namespace Proeis_RJ___RPA_Std.Views
         {
             while (true)
             {
-                View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtRelogio.Text = DateTime.Now.ToString("hh:mm:ss:fff"); });
+                View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtRelogio.Text = DateTime.Now.AddMilliseconds(-AtrasoMs.AtrasoRelogio()).ToString("hh:mm:ss:fff"); });
             }
         }
 
@@ -128,10 +128,7 @@ namespace Proeis_RJ___RPA_Std.Views
 
                 if (iniciar) //(horario.Id == DateTime.Now.Hour) //<- CORRETO
                 {
-                    string txtAtrasoMs = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtAtrasoMs.Text);
-                    int atrasoMs = string.IsNullOrEmpty(txtAtrasoMs) ? 0 : int.Parse(txtAtrasoMs);
-
-                    Thread.Sleep(atrasoMs);
+                    Thread.Sleep(AtrasoMs.AtrasoRelogio());
 
                     foreach (DateTime dia in lst)
                     {

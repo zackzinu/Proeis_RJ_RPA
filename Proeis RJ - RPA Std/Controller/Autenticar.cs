@@ -25,7 +25,16 @@ namespace Proeis_RJ___RPA_Std.Controller
         public void Login()
         {
             Logon.Acessar();
-            Logon.CaptchaExibir();
+
+            try
+            {
+                Logon.CaptchaExibir();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            
             Logon.Preencher1();
 
 
