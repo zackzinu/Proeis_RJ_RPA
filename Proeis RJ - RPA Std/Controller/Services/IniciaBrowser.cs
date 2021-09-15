@@ -10,15 +10,19 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
 {
     internal abstract class IniciaBrowser
     {
-        protected internal static IWebDriver IniciarBrowser()
+        protected internal static IWebDriver IniciarBrowser(string perfilFF)
         {
             FirefoxOptions options = new FirefoxOptions
             {
                 BrowserExecutableLocation = @"C:\Program Files\Mozilla Firefox\firefox.exe",
             };
 
-            FirefoxProfile firefoxProfile = new FirefoxProfile();
-            firefoxProfile.SetPreference("browser.privatebrowsing.autostart", true);
+            FirefoxProfile firefoxProfile = string.IsNullOrEmpty(perfilFF) ? new FirefoxProfile() : new FirefoxProfile(perfilFF.Trim());
+
+            if (string.IsNullOrEmpty(perfilFF.Trim()))
+            {
+                firefoxProfile.SetPreference("browser.privatebrowsing.autostart", true);
+            }
 
             options.Profile = firefoxProfile;
             options.AddArgument("--start-maximized");
@@ -26,6 +30,7 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
 
             FirefoxDriverService driverService = FirefoxDriverService.CreateDefaultService();
             driverService.HideCommandPromptWindow = true;
+
             
             FirefoxDriver driver = new FirefoxDriver(driverService, options);
 

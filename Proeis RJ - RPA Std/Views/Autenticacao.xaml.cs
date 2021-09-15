@@ -2,6 +2,7 @@
 using Proeis_RJ___RPA_Std.Entities;
 using Proeis_RJ___RPA_Std.Validator;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,9 +27,12 @@ namespace Proeis_RJ___RPA_Std.Views
         {
             InitializeComponent();
 
+            View.ViewAutenticacao = this;
+
             txtAut.Password = GetValue("Key");
             txtUsuario.Text = GetValue("User");
             txtSenha.Password = GetValue("Pass");
+            txtPerfil.Text = GetValue("Profile");
         }
 
         private const string pthKey = "SOFTWARE\\SystemEnv\\Config\\Ex\\Lic\\Count";
@@ -57,6 +61,14 @@ namespace Proeis_RJ___RPA_Std.Views
             }
         }
 
+        private void SetProfile(string pass)
+        {
+            using (RegistryKey registryKey = Registry.CurrentUser.CreateSubKey(pthKey, true))
+            {
+                registryKey.SetValue("Profile", pass);
+            }
+        }
+
         private string GetValue(string value)
         {
             if (Registry.CurrentUser.OpenSubKey(pthKey) != null)
@@ -73,6 +85,22 @@ namespace Proeis_RJ___RPA_Std.Views
             return "";
         }
 
+        private void BtnSel_Click(object sender, RoutedEventArgs e)
+        {
+            using (var folder = new System.Windows.Forms.FolderBrowserDialog())
+            {
+                var result = folder.ShowDialog();
+
+                if (result == System.Windows.Forms.DialogResult.OK && !string.IsNullOrWhiteSpace(folder.SelectedPath))
+                {
+                    string caminho = folder.SelectedPath;
+
+                    txtPerfil.Text = caminho;                    
+                }
+
+            }
+        }
+
         private void BtnAut_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -87,12 +115,13 @@ namespace Proeis_RJ___RPA_Std.Views
                 SetKey(txtAut.Password);
                 SetUser(txtUsuario.Text);
                 SetPass(txtSenha.Password);
+                SetProfile(txtPerfil.Text);
 
                 Acesso acesso = new Acesso();
                 View.MW.GdPrincipal.Children.Clear();
                 _ = View.MW.GdPrincipal.Children.Add(acesso);
 
-                acesso.Click(null, null, txtUsuario.Text, txtSenha.Password);
+                acesso.Click(null, null, txtUsuario.Text, txtSenha.Password, txtPerfil.Text);
             }
             catch (Exception ex)
             {

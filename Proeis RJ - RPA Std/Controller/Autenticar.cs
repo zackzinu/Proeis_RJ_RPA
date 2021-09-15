@@ -34,20 +34,26 @@ namespace Proeis_RJ___RPA_Std.Controller
             {
                 Console.WriteLine(ex.Message);
             }
-            
+
             Logon.Preencher1();
 
 
             View.MW.Dispatcher.Invoke(() =>
             {
+                DataObject.AddPastingHandler(View.ViewAcesso.txtHora, OnPaste);
+                DataObject.AddPastingHandler(View.ViewAcesso.txtMinuto, OnPaste);
                 DataObject.AddPastingHandler(View.ViewAcesso.txtAtrasoMs, OnPaste);
                 View.ViewAcesso.txtCaptcha.KeyDown += TxtCaptcha_KeyDown;
                 View.ViewAcesso.btnAcao.Click += BtnAcao_Click;
-                View.ViewAcesso.txtAtrasoMs.PreviewTextInput += TxtAtrasoMs_KeyDown;
+                View.ViewAcesso.txtHora.PreviewTextInput += ApenasNum_KeyDown;
+                View.ViewAcesso.txtMinuto.PreviewTextInput += ApenasNum_KeyDown;
+                View.ViewAcesso.txtAtrasoMs.PreviewTextInput += ApenasNum_KeyDown;
 
                 View.ViewAcesso.txtCaptcha.IsEnabled = true;
                 View.ViewAcesso.btnAcao.IsEnabled = true;
                 View.ViewAcesso.txtAtrasoMs.IsEnabled = true;
+                View.ViewAcesso.txtHora.IsEnabled = true;
+                View.ViewAcesso.txtMinuto.IsEnabled = true;
             });
 
         }
@@ -60,7 +66,7 @@ namespace Proeis_RJ___RPA_Std.Controller
             //var text = e.SourceDataObject.GetData(DataFormats.UnicodeText) as string;
         }
 
-        private void TxtAtrasoMs_KeyDown(object sender, TextCompositionEventArgs e)
+        private void ApenasNum_KeyDown(object sender, TextCompositionEventArgs e)
         {
             Regex regex = new Regex("^[0-9]+$");
 
@@ -101,7 +107,11 @@ namespace Proeis_RJ___RPA_Std.Controller
             View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.txtCaptcha.IsEnabled = false; });
             View.MW.Dispatcher.Invoke(() => { View.ViewAcesso.btnAcao.IsEnabled = false; });
 
-            Logon.Preencher2(captcha);
+            try
+            {
+                Logon.Preencher2(captcha);
+            }
+            catch (Exception) { }
 
             return Web.WebDriver.FindElements(By.Id("FrmMenuVoluntario")).Count >= 1;
         }

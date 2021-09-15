@@ -10,6 +10,7 @@ namespace Proeis_RJ___RPA_Std.Entities
     internal static class View
     {
         public static Acesso ViewAcesso;
+        public static Autenticacao ViewAutenticacao;
         public static MainWindow MW;
     }
 }

@@ -32,6 +32,7 @@ namespace Proeis_RJ___RPA_Std.Views
     {
         private string Usuario { get; set; }
         private string Senha { get; set; }
+        private string PerfilFF { get; set; }
 
         public Acesso()
         {
@@ -56,10 +57,11 @@ namespace Proeis_RJ___RPA_Std.Views
             }
         }
 
-        public void Click(object sender, RoutedEventArgs e, string usuario = "", string senha = "")
+        public void Click(object sender, RoutedEventArgs e, string usuario = "", string senha = "", string perfil = "")
         {
             Usuario = usuario;
             Senha = senha;
+            PerfilFF = perfil;
 
             Task tar = Tarefa();
             _ = tar.ConfigureAwait(false);
@@ -75,7 +77,7 @@ namespace Proeis_RJ___RPA_Std.Views
 
         internal void Trabalho()
         {
-            Web.WebDriver = IniciaBrowser.IniciarBrowser();
+            Web.WebDriver = IniciaBrowser.IniciarBrowser(PerfilFF);
 
             LoginSite login = new LoginSite(Usuario, Senha, "http://www.proeis.rj.gov.br/");
             //LoginSite login = new LoginSite(@"109.985.097-52", "105503", "http://www.proeis.rj.gov.br/");
@@ -90,7 +92,7 @@ namespace Proeis_RJ___RPA_Std.Views
 
             Status("Carregada.");
 
-            Hr horario = View.MW.Dispatcher.Invoke(() => (Hr)View.ViewAcesso.horario.SelectedItem);
+            Horarios horario = new Horarios(View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtHora.Text), View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtMinuto.Text));
 
             List<DateTime> lst = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.lstDias.Items.SourceCollection.Cast<Dt>().Where(x => x.IsChecked == true).Select(x => x.Dia).ToList());
 
@@ -105,7 +107,7 @@ namespace Proeis_RJ___RPA_Std.Views
                 Web.WebDriver.Url = "http://www.proeis.rj.gov.br/FrmMenuVoluntario.aspx";
 
                 //Se faltam x minutos para da o tal horário...
-                if (horario.Id == DateTime.Now.Hour || ((DateTime.Now.Hour + 1) == horario.Id && (DateTime.Now.Minute + 1) >= 59))
+                if ((DateTime.Now.Hour == horario.Hora && DateTime.Now.Minute >= horario.Minuto) || ((DateTime.Now.Hour + 1) == horario.Hora && (DateTime.Now.Minute + 1) >= horario.Minuto))
                 {
                     IrEscala();
 
@@ -117,13 +119,13 @@ namespace Proeis_RJ___RPA_Std.Views
                     }
 
                     Status($"Próx. do horário. Esperando...");
-                    while (!(horario.Id == DateTime.Now.Hour)) { }
+                    while (!(horario.Hora == DateTime.Now.Hour && horario.Minuto >= DateTime.Now.Minute)) { }
 
                     iniciar = true;
-                }
+                } 
                 else
                 {
-                    Thread.Sleep(5000);
+                    Thread.Sleep(500);
                 }
 
                 if (iniciar) //(horario.Id == DateTime.Now.Hour) //<- CORRETO
@@ -145,6 +147,19 @@ namespace Proeis_RJ___RPA_Std.Views
 
                             Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""btnConsultar""]"));
                             Web.WebElement.Click();
+
+                            Thread.Sleep(500);
+
+                            Web.WebElement = Web.WebDriver.FindElement(By.XPath($@"//*[@id=""aguarde""]"));
+
+                            string style = "";
+
+                            while (string.IsNullOrEmpty(value: style))
+                            {
+                                style = !string.IsNullOrEmpty(Web.WebElement.GetAttribute("style")) && Web.WebElement.GetAttribute("style").Contains("none") ? Web.WebElement.GetAttribute("style") : "";
+                            }
+
+                            Thread.Sleep(500);
 
                             string evento = View.MW.Dispatcher.Invoke(() => View.ViewAcesso.txtEvento.Text);
 
@@ -274,6 +289,16 @@ namespace Proeis_RJ___RPA_Std.Views
             SelectElement selectElement = new SelectElement(Web.WebDriver.FindElement(By.Name("ddlDataEvento")));
             string dt = dia.ToString("yyyy-MM-dd");
             selectElement.SelectByText(dt);
+        }
+
+        internal static IWebElement FindElement(IWebDriver driver, By by, int timeoutInSeconds)
+        {
+            if (timeoutInSeconds > 0)
+            {
+                var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(timeoutInSeconds));
+                return wait.Until(drv => drv.FindElement(by));
+            }
+            return driver.FindElement(by);
         }
     }
 }
