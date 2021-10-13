@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Proeis_RJ___RPA_Std.Controller.Services
@@ -13,6 +14,16 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
         {
             try
             {
+                for (int i = 1; i < 60; i++)
+                {
+                    try
+                    {
+                        _ = driver.SwitchTo().Alert();
+                        return true;
+                    }
+                    catch (Exception) { Thread.Sleep(500); }
+                }
+
                 _ = driver.SwitchTo().Alert();
                 return true;
             }

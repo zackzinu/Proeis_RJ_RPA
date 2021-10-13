@@ -119,6 +119,7 @@
     <Compile Include="Controller\Services\Alerta.cs" />
     <Compile Include="Controller\Services\AtrasoMs.cs" />
     <Compile Include="Controller\Services\Espera.cs" />
+    <Compile Include="Controller\Services\Wait.cs" />
     <Compile Include="Entities\Dias.cs" />
     <Compile Include="Entities\Horarios.cs" />
     <Compile Include="Entities\View.cs" />

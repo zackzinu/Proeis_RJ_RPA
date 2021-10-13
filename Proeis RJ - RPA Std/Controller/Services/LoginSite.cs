@@ -39,8 +39,8 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
         public void Acessar()
         {
             Web.WebDriver.Url = Site;
-
-            Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//option[@value='CPF']"));
+            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.XPath(@"//option[@value='CPF']"), 300);
             Web.WebElement.Click();
         }
 
@@ -53,8 +53,8 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
             //View.Exibir(() => View.MW.imgCaptcha.Source = null);
 
             File.Delete(ImgPath);
-
-            Web.WebElement = Web.WebDriver.FindElement(By.XPath("/html/body/form/div[4]/div/table[2]/tbody/tr[1]/td/table/tbody/tr[2]/td[1]/div/table[2]/tbody/tr[1]/td/div/div"));
+            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.XPath("/html/body/form/div[4]/div/table[2]/tbody/tr[1]/td/table/tbody/tr[2]/td[1]/div/table[2]/tbody/tr[1]/td/div/div"), 300);
 
             string base64 = Web.WebElement.GetAttribute("style");
             base64 = base64.Substring(base64.IndexOf("base64,"));
@@ -118,21 +118,21 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
         }
 
         public void Preencher1()
-        {
-            Web.WebElement = Web.WebDriver.FindElement(By.XPath(@"//*[@id=""txtLogin""]"));
+        {            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.XPath(@"//*[@id=""txtLogin""]"), 60);
             Web.WebElement.Clear();
             Web.WebElement.SendKeys(Usuario);
-
-            Web.WebElement = Web.WebDriver.FindElement(By.Id("txtSenha"));
+            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.Id("txtSenha"), 60);
             Web.WebElement.SendKeys(Senha);
         }
 
         public void Preencher2(string captcha)
-        {
-            Web.WebElement = Web.WebDriver.FindElement(By.Id("TextCaptcha"));
+        {            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.Id("TextCaptcha"), 0);
             Web.WebElement.SendKeys(captcha);
-
-            Web.WebElement = Web.WebDriver.FindElement(By.Id("btnEntrar"));
+            
+            Web.WebElement = Wait.FindElement(Web.WebDriver, By.Id("btnEntrar"), 0);
             Web.WebElement.Click();
         }
     }

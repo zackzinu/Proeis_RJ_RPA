@@ -51,10 +51,10 @@
         <CheckBox x:Name="cbReserva" Content="Permitir vaga reserva" VerticalAlignment="Center" IsChecked="True" HorizontalAlignment="Center" HorizontalContentAlignment="Center"/>
     </Grid>
 
-    <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="50" Margin="295,38,0,0" VerticalAlignment="Top" Width="62" CornerRadius="6"/>
+    <Border BorderBrush="Black" BorderThickness="1" HorizontalAlignment="Left" Height="59" Margin="295,38,0,0" VerticalAlignment="Top" Width="62" CornerRadius="6"/>
     <TextBox x:Name="txtHora" MaxLength="2" Margin="298,48,242,399.693" HorizontalContentAlignment="Center" IsEnabled="False">06</TextBox>
     <Label Margin="321,48,232,399.693" HorizontalContentAlignment="Center">:</Label>
-    <TextBox x:Name="txtMinuto" MaxLength="2" Margin="331,48,209,399.693" HorizontalContentAlignment="Center" IsEnabled="False">01</TextBox>
+    <TextBox x:Name="txtMinuto" MaxLength="2" Margin="331,48,209,399.693" HorizontalContentAlignment="Center" IsEnabled="False">00</TextBox>
     <Grid HorizontalAlignment="Left" Height="55" Margin="10,290,0,0" VerticalAlignment="Top" Width="261">
         <Label Margin="0,0,0,30">Pesquisar por:</Label>
         <RadioButton x:Name="rdbConv" Content="Convênio" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" IsChecked="True"/>

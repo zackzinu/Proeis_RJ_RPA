@@ -32,7 +32,9 @@ namespace Proeis_RJ___RPA_Std.Controller.Services
             driverService.HideCommandPromptWindow = true;
 
             
-            FirefoxDriver driver = new FirefoxDriver(driverService, options);
+            FirefoxDriver driver = new FirefoxDriver(driverService, options, TimeSpan.FromMinutes(10));
+            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+            driver.Manage().Timeouts().PageLoad = TimeSpan.FromMinutes(10);
 
             return driver;
         }

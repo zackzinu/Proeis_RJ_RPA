@@ -17,7 +17,7 @@
     <PasswordBox x:Name="txtSenha" Height="51" Margin="10,362,10,0" VerticalAlignment="Top" PasswordChar="*" Password="" FontSize="36" HorizontalContentAlignment="Center"/>
 
     <Label  Margin="14,446,10,120.591" FontSize="15" FontWeight="Bold">Perfil do Firefox:</Label>
-    <TextBox x:Name="txtPerfil" Margin="14,481,145,77.591" Style="{DynamicResource MaterialDesignDataGridTextColumnEditingStyle}" FontSize="14" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" IsEnabled="False"/>
+    <TextBox x:Name="txtPerfil" Margin="14,481,145,77.591" Style="{DynamicResource MaterialDesignDataGridTextColumnEditingStyle}" FontSize="14" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" IsUndoEnabled="True" IsEnabled="False"/>
     <Button x:Name="btnPasta" Content="Selecionar" Width="130" Height="38" FontSize="20" Click="BtnSel_Click"  HorizontalAlignment="Center" VerticalAlignment="Center" Style="{DynamicResource MaterialDesignOutlinedButton}" Margin="560,481,10,77.591" FontWeight="Medium" IsEnabled="False"/>
     <Button x:Name="btnAut" Content="Acessar" Width="176" Height="53" FontSize="20" Click="BtnAut_Click"  HorizontalAlignment="Center" VerticalAlignment="Center" Margin="262,534,262,9.591"/>
     <Rectangle HorizontalAlignment="Left" Height="16" Margin="10,145,0,0" VerticalAlignment="Top"  Width="680" Fill="#FF2196F3" RadiusX="10" RadiusY="10">
